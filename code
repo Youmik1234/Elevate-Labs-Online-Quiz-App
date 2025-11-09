@@ -1,0 +1,90 @@
+import java.util.*;
+
+class Question {
+    private String questionText;
+    private String[] options;
+    private int correctAnswer;
+
+    public Question(String questionText, String[] options, int correctAnswer) {
+        this.questionText = questionText;
+        this.options = options;
+        this.correctAnswer = correctAnswer;
+    }
+
+    public void displayQuestion() {
+        System.out.println("\n" + questionText);
+        for (int i = 0; i < options.length; i++) {
+            System.out.println((i + 1) + ". " + options[i]);
+        }
+    }
+
+    public boolean checkAnswer(int userAnswer) {
+        return userAnswer == correctAnswer;
+    }
+}
+
+public class OnlineQuizApp {
+
+    private List<Question> questions;
+    private int score;
+
+    public OnlineQuizApp() {
+        questions = new ArrayList<>();
+        score = 0;
+        addQuestions();
+    }
+
+    private void addQuestions() {
+
+        questions.add(new Question(
+            "Which language is used for Android development?",
+            new String[]{"Java", "Swift", "Kotlin", "Python"},
+            3
+        ));
+
+        questions.add(new Question(
+            "Which company originally developed Java?",
+            new String[]{"Microsoft", "Sun Microsystems", "Oracle", "IBM"},
+            2
+        ));
+
+        questions.add(new Question(
+            "What does JVM stand for?",
+            new String[]{"Java Virtual Machine", "Java Volume Manager", "Joint Virtual Machine", "Java Verified Mode"},
+            1
+        ));
+
+        questions.add(new Question(
+            "Which keyword is used to inherit a class in Java?",
+            new String[]{"this", "super", "extends", "inherits"},
+            3
+        ));
+    }
+
+    public void startQuiz() {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("\n===== WELCOME TO THE ONLINE QUIZ APP =====");
+
+        for (Question q : questions) {
+            q.displayQuestion();
+            System.out.print("Enter your answer: ");
+            int answer = sc.nextInt();
+
+            if (q.checkAnswer(answer)) {
+                System.out.println("✅ Correct!");
+                score++;
+            } else {
+                System.out.println("❌ Wrong!");
+            }
+        }
+
+        System.out.println("\n===== QUIZ COMPLETED =====");
+        System.out.println("Your Score: " + score + " / " + questions.size());
+    }
+
+    public static void main(String[] args) {
+        OnlineQuizApp quiz = new OnlineQuizApp();
+        quiz.startQuiz();
+    }
+}
